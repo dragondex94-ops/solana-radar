@@ -181,7 +181,7 @@ export default function RadarDashboard() {
         data: memoBytes as unknown as Buffer,
       });
       const tx = new Transaction().add(ix);
-      const { blockhash } = await conn.getLatestBlockhash();
+      const bhRes = await fetch('/api/blockhash'); const { blockhash } = await bhRes.json();
       tx.recentBlockhash = blockhash;
       tx.feePayer = payer;
       const { signature } = await provider.signAndSendTransaction(tx);
